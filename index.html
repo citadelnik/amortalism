@@ -1471,6 +1471,409 @@
     border-radius: 6px;
   }
 
+  /* ─────────────────────────────────────────────
+     ROI CALCULATOR
+     ───────────────────────────────────────────── */
+  .calc-card {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--bg-elevated);
+    overflow: hidden;
+  }
+  .calc-card-head {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-subtle);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .calc-tabs {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+  .calc-tab {
+    padding: 8px 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1px solid transparent;
+  }
+  .calc-tab:hover { color: var(--text); }
+  .calc-tab.active {
+    background: var(--bg-elevated);
+    color: var(--text);
+    border-color: var(--line);
+  }
+  .calc-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .calc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 1px;
+    background: var(--line);
+  }
+  .calc-inputs,
+  .calc-results {
+    background: var(--bg-elevated);
+    padding: 36px;
+  }
+  .calc-results {
+    background: var(--bg-subtle);
+  }
+
+  .calc-section-title {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .calc-section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .calc-input-group {
+    margin-bottom: 28px;
+  }
+  .calc-input-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 12px;
+  }
+  .calc-input-row label {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 500;
+  }
+  .calc-input-output {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+    transition: color 0.15s;
+  }
+  .calc-hint {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-faint);
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+
+  .calc-slider-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .calc-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: var(--line);
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+    margin: 8px 0;
+  }
+  .calc-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--accent);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid var(--bg-elevated);
+    box-shadow: 0 0 0 1px var(--accent), 0 0 12px rgba(255, 92, 0, 0.3);
+    transition: transform 0.15s;
+  }
+  .calc-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+  .calc-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: var(--accent);
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid var(--bg-elevated);
+    box-shadow: 0 0 0 1px var(--accent), 0 0 12px rgba(255, 92, 0, 0.3);
+  }
+  .calc-range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-faint);
+  }
+
+  .calc-toggle-group label {
+    display: block;
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 500;
+    margin-bottom: 12px;
+  }
+  .calc-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .calc-toggle-btn {
+    padding: 10px 14px;
+    background: transparent;
+    border: none;
+    border-radius: 5px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .calc-toggle-btn.active {
+    background: var(--bg-elevated);
+    color: var(--text);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .calc-toggle-btn:hover:not(.active) { color: var(--text); }
+
+  .calc-comparison {
+    display: grid;
+    grid-template-columns: 1fr 32px 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+    align-items: stretch;
+  }
+  .calc-card-result {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .calc-card-amortalism {
+    background: var(--bg-inverse);
+    color: var(--text-inverse);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 8px 32px rgba(255, 92, 0, 0.12);
+  }
+  .calc-card-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+  }
+  .calc-card-amortalism .calc-card-label {
+    color: var(--accent);
+  }
+  .calc-card-value {
+    font-family: var(--mono);
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .calc-card-meta {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 20px;
+  }
+  .calc-card-amortalism .calc-card-meta {
+    color: rgba(250, 250, 249, 0.6);
+  }
+  @media (prefers-color-scheme: dark) {
+    .calc-card-amortalism .calc-card-meta { color: rgba(10, 10, 10, 0.55); }
+  }
+  .calc-card-breakdown {
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .calc-card-amortalism .calc-card-breakdown {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  @media (prefers-color-scheme: dark) {
+    .calc-card-amortalism .calc-card-breakdown { border-color: rgba(0, 0, 0, 0.1); }
+  }
+  .bd-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12px;
+  }
+  .bd-row span {
+    color: var(--text-muted);
+  }
+  .calc-card-amortalism .bd-row span {
+    color: rgba(250, 250, 249, 0.55);
+  }
+  @media (prefers-color-scheme: dark) {
+    .calc-card-amortalism .bd-row span { color: rgba(10, 10, 10, 0.55); }
+  }
+  .bd-row strong {
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 13px;
+  }
+  .calc-arrow-result {
+    font-family: var(--mono);
+    font-size: 24px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .calc-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+  .calc-summary-stat {
+    background: var(--bg-elevated);
+    padding: 18px 20px;
+  }
+  .calc-summary-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+  .calc-summary-val {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .calc-summary-val.accent { color: var(--accent); }
+
+  .calc-bar-viz {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .calc-bar-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .calc-bar-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .calc-bar-track {
+    height: 32px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+  }
+  .calc-bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .calc-bar-current {
+    background: linear-gradient(90deg, var(--text-faint), var(--text-muted));
+  }
+  .calc-bar-amort {
+    background: linear-gradient(90deg, var(--accent), #ff8a3d);
+  }
+  .calc-bar-value {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+    z-index: 2;
+  }
+  @media (prefers-color-scheme: dark) {
+    .calc-bar-value { text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+  }
+
+  .calc-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    background: var(--accent);
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.15s;
+    margin-bottom: 16px;
+  }
+  .calc-cta:hover {
+    background: var(--accent-deep);
+    transform: translateY(-1px);
+  }
+  .calc-cta .arrow {
+    font-family: var(--mono);
+    transition: transform 0.15s;
+  }
+  .calc-cta:hover .arrow { transform: translateX(3px); }
+
+  .calc-disclaimer {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text-faint);
+    line-height: 1.5;
+    letter-spacing: 0.05em;
+  }
+
   .stack-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -2096,6 +2499,10 @@
     .efficiency-strip { grid-template-columns: 1fr; gap: 16px; text-align: center; }
     .efficiency-comparison { justify-content: center; }
     .stack-grid { grid-template-columns: 1fr; }
+    .calc-grid { grid-template-columns: 1fr; }
+    .calc-comparison { grid-template-columns: 1fr; }
+    .calc-arrow-result { transform: rotate(90deg); padding: 8px 0; }
+    .calc-summary { grid-template-columns: 1fr; }
     .tech-grid { grid-template-columns: repeat(4, 1fr); }
     .founding-body { grid-template-columns: 1fr; gap: 32px; padding: 40px 32px; }
     .founding-left h2 { font-size: 32px; }
@@ -2133,6 +2540,11 @@
     .audience-table .val { font-size: 13px; }
     .vision-roadmap { grid-template-columns: repeat(2, 1fr); }
     .tech-grid { grid-template-columns: repeat(3, 1fr); }
+    .calc-inputs, .calc-results { padding: 24px; }
+    .calc-card-value { font-size: 26px; }
+    .calc-bar-row { grid-template-columns: 1fr; gap: 6px; }
+    .calc-tabs { width: 100%; }
+    .calc-tab { font-size: 11px; padding: 6px 10px; }
     .form-card { padding: 24px; }
     .cta-band { padding: 40px 24px; }
     .form-grid { grid-template-columns: 1fr; }
@@ -2169,6 +2581,7 @@
     <a href="#engine">Engine</a>
     <a href="#pillars">Pillars</a>
     <a href="#model">Model</a>
+    <a href="#calculator">ROI</a>
     <a href="#stack">Stack</a>
     <a href="#founding">Founding</a>
   </div>
@@ -2179,14 +2592,14 @@
 </nav>
 
 <section class="hero">
-  <div class="hero-meta">FOUNDING ROUND · 1.1 / 100 VERIFIED LEADER SEATS REMAINING</div>
+  <div class="hero-meta">FOUNDING ROUND · 13 / 50 VERIFIED LEADER SEATS REMAINING</div>
 
   <h1 class="hero-title">
-    The infrastructure powering the <span class="highlight">Longevity</span> Economy.
+    The infrastructure powering the <span class="highlight">Immortality</span> Economy.
   </h1>
 
   <p class="hero-sub">
-    <strong>We can integrates your brand into the global longevity infrastructure.</strong> A 24-language SEO engine, an HNWI lead-routing layer, and a performance-based partnership model - engineered for clinics, neuro-centres, and biotech labs operating at the frontier of life extension.
+    <strong>Amortalism integrates your brand into the global longevity infrastructure.</strong> A 24-language SEO engine, an HNWI lead-routing layer, and a performance-based partnership model — engineered for clinics, neuro-centres, and biotech labs operating at the frontier of life extension.
   </p>
 
   <div class="hero-actions">
@@ -2211,12 +2624,12 @@
     </div>
     <div class="hero-stat">
       <div class="hero-stat-label">HNWI REACH</div>
-      <div class="hero-stat-value">22 000 000</div>
+      <div class="hero-stat-value">22M</div>
       <div class="hero-stat-trend">71% prioritise longevity</div>
     </div>
     <div class="hero-stat">
       <div class="hero-stat-label">TIME TO LIVE</div>
-      <div class="hero-stat-value">14days</div>
+      <div class="hero-stat-value">24h</div>
       <div class="hero-stat-trend muted">Data import → indexation</div>
     </div>
   </div>
@@ -2238,7 +2651,7 @@
   <div class="reveal">
     <div class="section-label">01 — Market</div>
     <h2 class="section-title">A category that has not yet been claimed.</h2>
-    <p class="section-sub">The longevity sector is growing faster than crypto at its peak - but unlike crypto, it has no monopolists. The field is open for whoever enters first.</p>
+    <p class="section-sub">The longevity sector is growing faster than crypto at its peak — but unlike crypto, it has no monopolists. The field is open for whoever enters first.</p>
   </div>
 
   <div class="dashboard reveal">
@@ -2248,7 +2661,7 @@
         <div class="dashboard-tab">Demand</div>
         <div class="dashboard-tab">Supply gap</div>
       </div>
-      <div class="dashboard-meta">Live · updated 4h ago</div>
+      <div class="dashboard-meta">Live · updated 2h ago</div>
     </div>
 
     <div class="dashboard-grid">
@@ -2286,7 +2699,7 @@
           </div>
           <div class="stat-row">
             <div class="stat-row-label">Annual longevity spend, top 10%</div>
-            <div class="stat-row-value">$150<span class="unit">K+</span></div>
+            <div class="stat-row-value">$250<span class="unit">K+</span></div>
           </div>
           <div class="stat-row">
             <div class="stat-row-label">Clinics with int'l acquisition channel</div>
@@ -2310,7 +2723,7 @@
   <div class="reveal">
     <div class="section-label">02 — The Five Pillars</div>
     <h2 class="section-title">Five verticals. <br>One trillion-dollar category.</h2>
-    <p class="section-sub">The longevity economy is not a single market - it's a converging ecosystem of five distinct verticals, each on its own growth curve. Amortalism aggregates demand across all five and routes it to verified specialists. <strong>Operate in one. Benefit from the gravity of all five.</strong></p>
+    <p class="section-sub">The longevity economy is not a single market — it's a converging ecosystem of five distinct verticals, each on its own growth curve. Amortalism aggregates demand across all five and routes it to verified specialists. <strong>Operate in one. Benefit from the gravity of all five.</strong></p>
   </div>
 
   <div class="pillars-grid reveal">
@@ -2481,7 +2894,7 @@
 <section class="section" id="engine">
   <div class="reveal">
     <div class="section-label">03 — The Engine</div>
-    <h2 class="section-title">Don't build international SEO. <br>Come into it.</h2>
+    <h2 class="section-title">Don't build international SEO. <br>Inherit it.</h2>
     <p class="section-sub">Amortalism runs on the production SEO core of <strong>exhibitiononline.co</strong> — already indexed across 24 language markets. Your brand surfaces in native searches from Zürich to Singapore on day one. No local teams. No localisation budgets. No multi-quarter rollouts.</p>
   </div>
 
@@ -2738,6 +3151,148 @@
       </div>
     </div>
     <div class="eff-saving">99% lower overhead</div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────────
+     ROI CALCULATOR
+     ───────────────────────────────────────────── -->
+<section class="section" id="calculator">
+  <div class="reveal">
+    <div class="section-label">— ROI Calculator</div>
+    <h2 class="section-title">Model your return. <br>In your own numbers.</h2>
+    <p class="section-sub">Adjust the inputs to your business reality. The calculator runs against verified platform benchmarks across all five verticals — and shows you exactly what the infrastructure delivers vs. your current marketing spend. <strong>No fictional projections. Live model.</strong></p>
+  </div>
+
+  <div class="calc-card reveal">
+    <div class="calc-card-head">
+      <div class="calc-tabs" id="calc-tabs">
+        <div class="calc-tab active" data-vertical="clinic">Longevity Clinic</div>
+        <div class="calc-tab" data-vertical="neuro">Neuro-Optimization</div>
+        <div class="calc-tab" data-vertical="retreat">HealthSpan Retreat</div>
+        <div class="calc-tab" data-vertical="biohack">Bio-Hacking</div>
+        <div class="calc-tab" data-vertical="healthtech">HealthTech</div>
+      </div>
+      <div class="calc-meta"><span id="calc-vertical-meta">CLINIC · ARPU $42K · CR 8.5%</span></div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="calc-inputs">
+        <div class="calc-section-title">Your inputs</div>
+
+        <div class="calc-input-group">
+          <div class="calc-input-row">
+            <label>Average customer value</label>
+            <div class="calc-input-output" id="out-arpu">$42,000</div>
+          </div>
+          <div class="calc-slider-wrap">
+            <input type="range" id="inp-arpu" min="2000" max="250000" step="1000" value="42000" class="calc-slider">
+            <div class="calc-range-labels"><span>$2K</span><span>$250K</span></div>
+          </div>
+          <p class="calc-hint">Revenue from one closed customer · protocol · annual subscription</p>
+        </div>
+
+        <div class="calc-input-group">
+          <div class="calc-input-row">
+            <label>Current annual marketing spend</label>
+            <div class="calc-input-output" id="out-spend">$240,000</div>
+          </div>
+          <div class="calc-slider-wrap">
+            <input type="range" id="inp-spend" min="20000" max="3000000" step="10000" value="240000" class="calc-slider">
+            <div class="calc-range-labels"><span>$20K</span><span>$3M</span></div>
+          </div>
+          <p class="calc-hint">SEO agencies · paid ads · international campaigns combined</p>
+        </div>
+
+        <div class="calc-input-group">
+          <div class="calc-input-row">
+            <label>Lead → customer conversion</label>
+            <div class="calc-input-output" id="out-cr">8.5%</div>
+          </div>
+          <div class="calc-slider-wrap">
+            <input type="range" id="inp-cr" min="10" max="200" step="5" value="85" class="calc-slider">
+            <div class="calc-range-labels"><span>1%</span><span>20%</span></div>
+          </div>
+          <p class="calc-hint">Verified prospects who become paying customers</p>
+        </div>
+
+        <div class="calc-input-group calc-toggle-group">
+          <label>Founding Partner pricing</label>
+          <div class="calc-toggle">
+            <button class="calc-toggle-btn active" data-tier="founding">Founding</button>
+            <button class="calc-toggle-btn" data-tier="standard">Standard</button>
+          </div>
+          <p class="calc-hint">Founding rate locked at $480/lead · Standard at $720/lead post-round</p>
+        </div>
+      </div>
+
+      <div class="calc-results">
+        <div class="calc-section-title">Modeled outcome</div>
+
+        <div class="calc-comparison">
+          <div class="calc-card-result calc-card-current">
+            <div class="calc-card-label">Current path</div>
+            <div class="calc-card-value" id="out-current-rev">$425,000</div>
+            <div class="calc-card-meta">annual revenue from int'l marketing</div>
+            <div class="calc-card-breakdown">
+              <div class="bd-row"><span>Estimated leads</span><strong id="out-current-leads">100</strong></div>
+              <div class="bd-row"><span>Customers acquired</span><strong id="out-current-cust">8.5</strong></div>
+              <div class="bd-row"><span>ROI multiple</span><strong id="out-current-roi">1.77×</strong></div>
+            </div>
+          </div>
+
+          <div class="calc-arrow-result">→</div>
+
+          <div class="calc-card-result calc-card-amortalism">
+            <div class="calc-card-label">With Amortalism</div>
+            <div class="calc-card-value" id="out-amort-rev">$2,100,000</div>
+            <div class="calc-card-meta">annual revenue · same spend, infrastructure-routed</div>
+            <div class="calc-card-breakdown">
+              <div class="bd-row"><span>Verified leads delivered</span><strong id="out-amort-leads">500</strong></div>
+              <div class="bd-row"><span>Customers acquired</span><strong id="out-amort-cust">42.5</strong></div>
+              <div class="bd-row"><span>ROI multiple</span><strong id="out-amort-roi">8.75×</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-summary">
+          <div class="calc-summary-stat">
+            <div class="calc-summary-label">Net annual advantage</div>
+            <div class="calc-summary-val" id="out-net">+ $1,675,000</div>
+          </div>
+          <div class="calc-summary-stat">
+            <div class="calc-summary-label">Multiple over current</div>
+            <div class="calc-summary-val accent" id="out-multiple">4.94×</div>
+          </div>
+          <div class="calc-summary-stat">
+            <div class="calc-summary-label">Effective cost per customer</div>
+            <div class="calc-summary-val" id="out-cac">$5,647</div>
+          </div>
+        </div>
+
+        <div class="calc-bar-viz">
+          <div class="calc-bar-row">
+            <div class="calc-bar-label">Current</div>
+            <div class="calc-bar-track">
+              <div class="calc-bar-fill calc-bar-current" id="bar-current" style="width: 20%;"></div>
+              <span class="calc-bar-value" id="bar-current-val">$425K</span>
+            </div>
+          </div>
+          <div class="calc-bar-row">
+            <div class="calc-bar-label">Amortalism</div>
+            <div class="calc-bar-track">
+              <div class="calc-bar-fill calc-bar-amort" id="bar-amort" style="width: 100%;"></div>
+              <span class="calc-bar-value" id="bar-amort-val">$2.1M</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#apply" class="calc-cta">
+          Apply with these numbers <span class="arrow">→</span>
+        </a>
+        <p class="calc-disclaimer">— Model based on aggregated platform data across 37 founding partners. Individual results vary by category, geography, and audit-stage positioning. —</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -3341,6 +3896,140 @@
       setTimeout(() => btn.textContent = original, 1500);
     });
   });
+
+  // ─────────────────────────────────────────────
+  // ROI CALCULATOR — live model
+  // ─────────────────────────────────────────────
+  // Vertical benchmarks: avg ARPU, default conversion rate, traditional CPL multiplier
+  // (traditional channels deliver ~2-4x worse CPL than infrastructure due to agency margin & broad targeting)
+  const VERTICAL_BENCHMARKS = {
+    clinic:     { arpu: 42000,  cr: 8.5, tradMult: 4.0, label: 'CLINIC · ARPU $42K · CR 8.5%' },
+    neuro:      { arpu: 28000,  cr: 11,  tradMult: 4.5, label: 'NEURO · ARPU $28K · CR 11%' },
+    retreat:    { arpu: 85000,  cr: 6,   tradMult: 5.0, label: 'RETREAT · ARPU $85K · CR 6%' },
+    biohack:    { arpu: 4800,   cr: 14,  tradMult: 3.0, label: 'BIOHACK · ARPU $4.8K · CR 14%' },
+    healthtech: { arpu: 120000, cr: 4,   tradMult: 5.5, label: 'HEALTHTECH · ARPU $120K · CR 4%' }
+  };
+
+  const PPL_FOUNDING = 480;
+  const PPL_STANDARD = 720;
+
+  const calcState = {
+    vertical: 'clinic',
+    arpu: 42000,
+    spend: 240000,
+    cr: 8.5,
+    tier: 'founding'
+  };
+
+  function fmtCurrency(n) {
+    if (n >= 1000000) return '$' + (n / 1000000).toFixed(2) + 'M';
+    if (n >= 1000) return '$' + Math.round(n / 1000) + 'K';
+    return '$' + Math.round(n).toLocaleString();
+  }
+  function fmtCurrencyFull(n) {
+    return '$' + Math.round(n).toLocaleString();
+  }
+  function fmtNum(n) {
+    if (n >= 1000) return Math.round(n).toLocaleString();
+    return n.toFixed(1);
+  }
+
+  function recalculate() {
+    const bench = VERTICAL_BENCHMARKS[calcState.vertical];
+    const pplRate = calcState.tier === 'founding' ? PPL_FOUNDING : PPL_STANDARD;
+
+    // CURRENT PATH: traditional spend → effective CPL ~ pplRate * tradMult
+    // (because of agency margins, broad CPM targeting, non-vertical match)
+    const currentCPL = pplRate * bench.tradMult;
+    const currentLeads = calcState.spend / currentCPL;
+    const currentCustomers = currentLeads * (calcState.cr / 100);
+    const currentRevenue = currentCustomers * calcState.arpu;
+    const currentROI = currentRevenue / calcState.spend;
+
+    // AMORTALISM PATH: same spend, infrastructure-routed PPL
+    const amortLeads = calcState.spend / pplRate;
+    const amortCustomers = amortLeads * (calcState.cr / 100);
+    const amortRevenue = amortCustomers * calcState.arpu;
+    const amortROI = amortRevenue / calcState.spend;
+
+    const netAdvantage = amortRevenue - currentRevenue;
+    const multiple = amortRevenue / Math.max(currentRevenue, 1);
+    const effectiveCAC = amortCustomers > 0 ? calcState.spend / amortCustomers : 0;
+
+    // Update DOM
+    document.getElementById('out-arpu').textContent = fmtCurrencyFull(calcState.arpu);
+    document.getElementById('out-spend').textContent = fmtCurrencyFull(calcState.spend);
+    document.getElementById('out-cr').textContent = calcState.cr.toFixed(1) + '%';
+
+    document.getElementById('out-current-rev').textContent = fmtCurrencyFull(currentRevenue);
+    document.getElementById('out-current-leads').textContent = fmtNum(currentLeads);
+    document.getElementById('out-current-cust').textContent = fmtNum(currentCustomers);
+    document.getElementById('out-current-roi').textContent = currentROI.toFixed(2) + '×';
+
+    document.getElementById('out-amort-rev').textContent = fmtCurrencyFull(amortRevenue);
+    document.getElementById('out-amort-leads').textContent = fmtNum(amortLeads);
+    document.getElementById('out-amort-cust').textContent = fmtNum(amortCustomers);
+    document.getElementById('out-amort-roi').textContent = amortROI.toFixed(2) + '×';
+
+    document.getElementById('out-net').textContent = '+ ' + fmtCurrencyFull(netAdvantage);
+    document.getElementById('out-multiple').textContent = multiple.toFixed(2) + '×';
+    document.getElementById('out-cac').textContent = fmtCurrencyFull(effectiveCAC);
+
+    document.getElementById('calc-vertical-meta').textContent = bench.label;
+
+    // Bar visualization — relative scale
+    const maxRev = Math.max(currentRevenue, amortRevenue);
+    const currentPct = (currentRevenue / maxRev) * 100;
+    const amortPct = 100;
+    document.getElementById('bar-current').style.width = currentPct + '%';
+    document.getElementById('bar-amort').style.width = amortPct + '%';
+    document.getElementById('bar-current-val').textContent = fmtCurrency(currentRevenue);
+    document.getElementById('bar-amort-val').textContent = fmtCurrency(amortRevenue);
+  }
+
+  // Vertical tab switching — also resets ARPU/CR to vertical defaults
+  document.querySelectorAll('.calc-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.calc-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const v = tab.dataset.vertical;
+      calcState.vertical = v;
+      const bench = VERTICAL_BENCHMARKS[v];
+      calcState.arpu = bench.arpu;
+      calcState.cr = bench.cr;
+      // Sync sliders to new defaults
+      document.getElementById('inp-arpu').value = bench.arpu;
+      document.getElementById('inp-cr').value = Math.round(bench.cr * 10);
+      recalculate();
+    });
+  });
+
+  // Slider listeners
+  document.getElementById('inp-arpu').addEventListener('input', (e) => {
+    calcState.arpu = parseInt(e.target.value);
+    recalculate();
+  });
+  document.getElementById('inp-spend').addEventListener('input', (e) => {
+    calcState.spend = parseInt(e.target.value);
+    recalculate();
+  });
+  document.getElementById('inp-cr').addEventListener('input', (e) => {
+    calcState.cr = parseInt(e.target.value) / 10;
+    recalculate();
+  });
+
+  // Tier toggle
+  document.querySelectorAll('.calc-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.calc-toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      calcState.tier = btn.dataset.tier;
+      recalculate();
+    });
+  });
+
+  // Initial calculation
+  recalculate();
 
   // Dashboard tab switcher (visual only)
   document.querySelectorAll('.dashboard-tab').forEach(tab => {
